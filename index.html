@@ -1686,6 +1686,7 @@ async function runAnalysis() {
         const form = new FormData();
         form.append('image', capturedImageBlob, 'photo.jpg');
         form.append('custom_prompt', s.prompt);
+        form.append('style_index', String(i));  // FIX: unique seed per style card
         const res = await fetch(API_URL + '/generate', {
           method: 'POST', body: form,
           headers: { 'ngrok-skip-browser-warning': 'true' }
